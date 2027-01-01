@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../../../../_img/logo.png">
-      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.3">
     
     
       
@@ -59,7 +59,7 @@
     
       <link rel="stylesheet" href="../../../../../../_css/mkdocstrings.css">
     
-    <script>__md_scope=new URL("../../../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -3594,54 +3594,54 @@ are emitted as they are observed by the service and match the request filter.</p
     once it determines that no further order updates are expected to match
     the request filter (for example, when a bounded delivery-time window
     has been fully exhausted).</p>
-<div class="language-text highlight"><pre><span></span><code>- If `filter.delivery_time_filter.time_interval.end_time` lies in the
-  past relative to the connection time, the service may return no
-  entries and close the stream immediately, as no further matching
-  order updates are expected (best-effort).
-- If `filter.delivery_time_filter.time_interval.end_time` lies in the
-  future, the service may close the stream once the bound has passed and
-  the filter is exhausted (typically shortly after `end_time`).
-- If no upper delivery-time bound is specified, the stream may remain
-  open and continues emitting matching order updates until closed by
-  the client or service.
-
-Streams reflect order updates as they are observed by the service.
-Late-arriving updates for delivery periods in the past may still be
-emitted if they are observed before the stream is closed.
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>- If `filter.delivery_time_filter.time_interval.end_time` lies in the
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>  past relative to the connection time, the service may return no
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>  entries and close the stream immediately, as no further matching
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>  order updates are expected (best-effort).
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>- If `filter.delivery_time_filter.time_interval.end_time` lies in the
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>  future, the service may close the stream once the bound has passed and
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>  the filter is exhausted (typically shortly after `end_time`).
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>- If no upper delivery-time bound is specified, the stream may remain
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>  open and continues emitting matching order updates until closed by
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>  the client or service.
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>
+</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>Streams reflect order updates as they are observed by the service.
+</span><span id="__span-10-13"><a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a>Late-arriving updates for delivery periods in the past may still be
+</span><span id="__span-10-14"><a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a>emitted if they are observed before the stream is closed.
+</span></code></pre></div>
 <p>!!! example &#34;Example: Stream all future orders (no end bound)&#34;
     Streams order updates for all delivery periods whose delivery start
     time is greater than or equal to <code>2026-01-07T00:00:00Z</code>.</p>
-<div class="language-text highlight"><pre><span></span><code>```json
-{
-  &amp;#34;gridpool_id&amp;#34;: 1,
-  &amp;#34;filter&amp;#34;: {
-    &amp;#34;delivery_time_filter&amp;#34;: {
-      &amp;#34;time_interval&amp;#34;: { &amp;#34;start_time&amp;#34;: &amp;#34;2026-01-07T00:00:00Z&amp;#34; }
-    }
-  }
-}
-```
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>```json
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>{
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>  &amp;#34;gridpool_id&amp;#34;: 1,
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>  &amp;#34;filter&amp;#34;: {
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>    &amp;#34;delivery_time_filter&amp;#34;: {
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>      &amp;#34;time_interval&amp;#34;: { &amp;#34;start_time&amp;#34;: &amp;#34;2026-01-07T00:00:00Z&amp;#34; }
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>    }
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>  }
+</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>}
+</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>```
+</span></code></pre></div>
 <p>!!! example &#34;Example: Stream orders for a delivery window&#34;
     This example streams order updates for all delivery periods whose
     delivery start time falls within the specified time interval.
     The filter does not select a single delivery period, but a set of
     delivery periods matched by their start time.</p>
-<div class="language-text highlight"><pre><span></span><code>```json
-{
-  &amp;#34;gridpool_id&amp;#34;: 1,
-  &amp;#34;filter&amp;#34;: {
-    &amp;#34;delivery_time_filter&amp;#34;: {
-      &amp;#34;time_interval&amp;#34;: {
-        &amp;#34;start_time&amp;#34;: &amp;#34;2026-01-07T00:00:00Z&amp;#34;,
-        &amp;#34;end_time&amp;#34;: &amp;#34;2026-01-07T03:00:00Z&amp;#34;
-      }
-    }
-  }
-}
-```
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>```json
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>{
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>  &amp;#34;gridpool_id&amp;#34;: 1,
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>  &amp;#34;filter&amp;#34;: {
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>    &amp;#34;delivery_time_filter&amp;#34;: {
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>      &amp;#34;time_interval&amp;#34;: {
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>        &amp;#34;start_time&amp;#34;: &amp;#34;2026-01-07T00:00:00Z&amp;#34;,
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>        &amp;#34;end_time&amp;#34;: &amp;#34;2026-01-07T03:00:00Z&amp;#34;
+</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>      }
+</span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>    }
+</span><span id="__span-12-11"><a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>  }
+</span><span id="__span-12-12"><a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a>}
+</span><span id="__span-12-13"><a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a>```
+</span></code></pre></div>
 <table>
 <thead>
 <tr>
@@ -3699,39 +3699,39 @@ restricts which trades are included using <code>filter</code>.</p>
     it determines that no further trade updates are expected to match the
     request filter (for example, when a bounded delivery-time window has
     been fully exhausted).</p>
-<div class="language-text highlight"><pre><span></span><code>- If `filter.delivery_time_filter.time_interval.end_time` lies in the
-  past relative to the connection time, the service may return no
-  entries and close the stream immediately, as no further matching
-  trades are expected (best-effort).
-- If `filter.delivery_time_filter.time_interval.end_time` lies in the
-  future, the service may close the stream once the bound has passed and
-  the filter is exhausted (typically shortly after `end_time`).
-- If no upper delivery-time bound is specified, the stream may remain
-  open and continues emitting matching trade updates until closed by
-  the client or service.
-
-Streams reflect trades as they are observed by the service. Late-arriving
-records for delivery periods in the past may still be emitted if they are
-observed before the stream is closed.
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>- If `filter.delivery_time_filter.time_interval.end_time` lies in the
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>  past relative to the connection time, the service may return no
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>  entries and close the stream immediately, as no further matching
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>  trades are expected (best-effort).
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>- If `filter.delivery_time_filter.time_interval.end_time` lies in the
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>  future, the service may close the stream once the bound has passed and
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>  the filter is exhausted (typically shortly after `end_time`).
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>- If no upper delivery-time bound is specified, the stream may remain
+</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a>  open and continues emitting matching trade updates until closed by
+</span><span id="__span-13-10"><a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>  the client or service.
+</span><span id="__span-13-11"><a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a>
+</span><span id="__span-13-12"><a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a>Streams reflect trades as they are observed by the service. Late-arriving
+</span><span id="__span-13-13"><a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a>records for delivery periods in the past may still be emitted if they are
+</span><span id="__span-13-14"><a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a>observed before the stream is closed.
+</span></code></pre></div>
 <p>!!! example &#34;Example: Stream all trades for the next hour&#34;
     Streams trades for all delivery periods whose delivery start time
     falls within the specified time interval.
     The filter matches a set of delivery periods, not a single contract.</p>
-<div class="language-text highlight"><pre><span></span><code>```json
-{
-  &amp;#34;gridpool_id&amp;#34;: 1,
-  &amp;#34;filter&amp;#34;: {
-    &amp;#34;delivery_time_filter&amp;#34;: {
-      &amp;#34;time_interval&amp;#34;: {
-        &amp;#34;start_time&amp;#34;: &amp;#34;2026-01-07T10:00:00Z&amp;#34;,
-        &amp;#34;end_time&amp;#34;: &amp;#34;2026-01-07T11:00:00Z&amp;#34;
-      }
-    }
-  }
-}
-```
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>```json
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>{
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>  &amp;#34;gridpool_id&amp;#34;: 1,
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>  &amp;#34;filter&amp;#34;: {
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>    &amp;#34;delivery_time_filter&amp;#34;: {
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>      &amp;#34;time_interval&amp;#34;: {
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>        &amp;#34;start_time&amp;#34;: &amp;#34;2026-01-07T10:00:00Z&amp;#34;,
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>        &amp;#34;end_time&amp;#34;: &amp;#34;2026-01-07T11:00:00Z&amp;#34;
+</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>      }
+</span><span id="__span-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a>    }
+</span><span id="__span-14-11"><a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a>  }
+</span><span id="__span-14-12"><a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a>}
+</span><span id="__span-14-13"><a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a>```
+</span></code></pre></div>
 <table>
 <thead>
 <tr>
@@ -3808,21 +3808,21 @@ attribute constraints in <code>filter</code>.</p>
 <p>!!! note &#34;Replay Window Semantics&#34;
     The replay window is defined over the order book update time
     (<code>PublicOrderBookRecord.update_time</code>) using a half-open interval:</p>
-<div class="language-text highlight"><pre><span></span><code>`start_time` ≤ update_time &amp;lt; `end_time`
-
-- If `start_time` is omitted, only order book updates observed after the
-  connection is established are emitted.
-- If `end_time` is omitted, the stream may remain open and continues
-  emitting new order book updates until closed by the client or service.
-- If `end_time` is set, it must refer to a timestamp in the past. If it
-  lies in the past relative to the connection time, the service returns
-  no entries and closes the stream immediately.
-
-Stream termination is best-effort. The service may close the stream once
-it determines that no further records can match the request (for example,
-when `filter` selects a delivery period that is already in the past and
-no further updates are expected).
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>`start_time` ≤ update_time &amp;lt; `end_time`
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>- If `start_time` is omitted, only order book updates observed after the
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>  connection is established are emitted.
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>- If `end_time` is omitted, the stream may remain open and continues
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>  emitting new order book updates until closed by the client or service.
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>- If `end_time` is set, it must refer to a timestamp in the past. If it
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>  lies in the past relative to the connection time, the service returns
+</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a>  no entries and closes the stream immediately.
+</span><span id="__span-15-10"><a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a>
+</span><span id="__span-15-11"><a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a>Stream termination is best-effort. The service may close the stream once
+</span><span id="__span-15-12"><a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a>it determines that no further records can match the request (for example,
+</span><span id="__span-15-13"><a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a>when `filter` selects a delivery period that is already in the past and
+</span><span id="__span-15-14"><a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a>no further updates are expected).
+</span></code></pre></div>
 <table>
 <thead>
 <tr>
@@ -3932,38 +3932,38 @@ in <code>filter</code>.</p>
 <p>!!! note &#34;Replay Window Semantics&#34;
     The replay window is a half-open interval on trade execution time
     (<code>PublicTrade.execution_time</code>):</p>
-<div class="language-text highlight"><pre><span></span><code>`start_time` ≤ execution_time &amp;lt; `end_time`.
-
-- If `start_time` is omitted, only trades observed after the connection
-  is established are emitted.
-- If `end_time` is omitted, the stream may remain open and continues
-  emitting new trades until closed by the client or service.
-- If `end_time` is set and lies in the past, the service returns no
-  entries and closes the stream immediately.
-
-Stream termination is best-effort. The service may close the stream once
-it determines that no further trades can match the request (for example,
-when the replay window is bounded and exhausted, or when `filter` selects
-a delivery period that is already in the past and no further trades are
-expected).
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>`start_time` ≤ execution_time &amp;lt; `end_time`.
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>- If `start_time` is omitted, only trades observed after the connection
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>  is established are emitted.
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>- If `end_time` is omitted, the stream may remain open and continues
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>  emitting new trades until closed by the client or service.
+</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>- If `end_time` is set and lies in the past, the service returns no
+</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>  entries and closes the stream immediately.
+</span><span id="__span-16-9"><a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a>
+</span><span id="__span-16-10"><a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a>Stream termination is best-effort. The service may close the stream once
+</span><span id="__span-16-11"><a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a>it determines that no further trades can match the request (for example,
+</span><span id="__span-16-12"><a id="__codelineno-16-12" name="__codelineno-16-12" href="#__codelineno-16-12"></a>when the replay window is bounded and exhausted, or when `filter` selects
+</span><span id="__span-16-13"><a id="__codelineno-16-13" name="__codelineno-16-13" href="#__codelineno-16-13"></a>a delivery period that is already in the past and no further trades are
+</span><span id="__span-16-14"><a id="__codelineno-16-14" name="__codelineno-16-14" href="#__codelineno-16-14"></a>expected).
+</span></code></pre></div>
 <p>!!! example &#34;Example: Stream live trades for 60-min delivery periods&#34;
     The following request streams all future public trades for the specified
     delivery period as they occur:</p>
-<div class="language-text highlight"><pre><span></span><code>```json
-{
-  &amp;#34;filter&amp;#34;: {
-    &amp;#34;delivery_period&amp;#34;: {
-      &amp;#34;start_time&amp;#34;: &amp;#34;2026-01-07T12:00:00Z&amp;#34;,
-      &amp;#34;duration&amp;#34;: &amp;#34;DELIVERY_DURATION_60&amp;#34;
-    }
-  }
-}
-```
-
-Since `start_time` and `end_time` (replay window) are omitted, the
-stream remains open until closed by the service or the client.
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>```json
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>{
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>  &amp;#34;filter&amp;#34;: {
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>    &amp;#34;delivery_period&amp;#34;: {
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>      &amp;#34;start_time&amp;#34;: &amp;#34;2026-01-07T12:00:00Z&amp;#34;,
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>      &amp;#34;duration&amp;#34;: &amp;#34;DELIVERY_DURATION_60&amp;#34;
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>    }
+</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>  }
+</span><span id="__span-17-9"><a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a>}
+</span><span id="__span-17-10"><a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a>```
+</span><span id="__span-17-11"><a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a>
+</span><span id="__span-17-12"><a id="__codelineno-17-12" name="__codelineno-17-12" href="#__codelineno-17-12"></a>Since `start_time` and `end_time` (replay window) are omitted, the
+</span><span id="__span-17-13"><a id="__codelineno-17-13" name="__codelineno-17-13" href="#__codelineno-17-13"></a>stream remains open until closed by the service or the client.
+</span></code></pre></div>
 <table>
 <thead>
 <tr>
@@ -4619,96 +4619,96 @@ placement.</p>
 <p>!!! note &#34;What is a Gridpool?&#34;
     This API uses the canonical Gridpool definition from
     <code>frequenz.api.common.v1alpha8.gridpool.Gridpool</code>.</p>
-<div class="language-text highlight"><pre><span></span><code>In the Electricity Trading API, a Gridpool is the trading and balancing
-context for which electricity is traded. Orders are placed, updated, and
-cancelled for a Gridpool, while trades represent the resulting executed
-market transactions.
-
-A Gridpool&amp;#39;s tradable position may be influenced by Gridpool members and
-other Gridpool contributions.
-
-Gridpool members are explicit assignments of entities or relationships to
-a Gridpool, such as Market Locations, Microgrids,
-Microgrid-to-Market-Location links, or distributed flexible asset groups.
-
-A Gridpool&amp;#39;s operational, commercial, balance-relevant, and tradable
-position is derived from measured energy flows, submitted schedules,
-contractual obligations, virtual positions, forecasts, and available
-flexibility. Examples include measured consumption and generation,
-transfer schedules, contracted positions, activated flexibility, and
-virtual trading positions.
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>In the Electricity Trading API, a Gridpool is the trading and balancing
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>context for which electricity is traded. Orders are placed, updated, and
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>cancelled for a Gridpool, while trades represent the resulting executed
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>market transactions.
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>A Gridpool&amp;#39;s tradable position may be influenced by Gridpool members and
+</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a>other Gridpool contributions.
+</span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>
+</span><span id="__span-18-9"><a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a>Gridpool members are explicit assignments of entities or relationships to
+</span><span id="__span-18-10"><a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a>a Gridpool, such as Market Locations, Microgrids,
+</span><span id="__span-18-11"><a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a>Microgrid-to-Market-Location links, or distributed flexible asset groups.
+</span><span id="__span-18-12"><a id="__codelineno-18-12" name="__codelineno-18-12" href="#__codelineno-18-12"></a>
+</span><span id="__span-18-13"><a id="__codelineno-18-13" name="__codelineno-18-13" href="#__codelineno-18-13"></a>A Gridpool&amp;#39;s operational, commercial, balance-relevant, and tradable
+</span><span id="__span-18-14"><a id="__codelineno-18-14" name="__codelineno-18-14" href="#__codelineno-18-14"></a>position is derived from measured energy flows, submitted schedules,
+</span><span id="__span-18-15"><a id="__codelineno-18-15" name="__codelineno-18-15" href="#__codelineno-18-15"></a>contractual obligations, virtual positions, forecasts, and available
+</span><span id="__span-18-16"><a id="__codelineno-18-16" name="__codelineno-18-16" href="#__codelineno-18-16"></a>flexibility. Examples include measured consumption and generation,
+</span><span id="__span-18-17"><a id="__codelineno-18-17" name="__codelineno-18-17" href="#__codelineno-18-17"></a>transfer schedules, contracted positions, activated flexibility, and
+</span><span id="__span-18-18"><a id="__codelineno-18-18" name="__codelineno-18-18" href="#__codelineno-18-18"></a>virtual trading positions.
+</span></code></pre></div>
 <p>!!! note &#34;Delivery areas and orders&#34;
     Electricity markets define delivery or pricing locations such as bidding
     zones, regional markets, ISO/TSO regions, or nodes.</p>
-<div class="language-text highlight"><pre><span></span><code>A single Gridpool may contain members and contributions across multiple
-delivery or pricing areas. Orders are submitted for one delivery or
-pricing area at a time. If a Gridpool spans multiple delivery or pricing
-areas, clients must submit separate orders per area.
-
-A single multi-area order is not supported.
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>A single Gridpool may contain members and contributions across multiple
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>delivery or pricing areas. Orders are submitted for one delivery or
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>pricing area at a time. If a Gridpool spans multiple delivery or pricing
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>areas, clients must submit separate orders per area.
+</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>
+</span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>A single multi-area order is not supported.
+</span></code></pre></div>
 <p>!!! note &#34;Virtual trading and open exposure&#34;
     In addition to physical, scheduled, contractual, and flexible
     contributions, Gridpools may include virtual contributions.</p>
-<div class="language-text highlight"><pre><span></span><code>Virtual contributions are synthetic or model-derived volumes used for
-forecasting, strategy development, hedging, or virtual trading. They do
-not represent physical assets, Microgrids, Market Locations, or metering
-points, and they are independent of the physical flexibility range of the
-Gridpool.
-
-Virtual trading occurs within the Gridpool and enables a participant to
-take market positions without relying on immediately available physical
-volume. A Gridpool may therefore trade purely virtually for a specific
-delivery period, even if it has no matching physical contribution for
-that period.
-
-Virtual positions can be closed again before delivery by placing opposite
-trades, allowing speculative or hedging behavior without causing physical
-imbalances.
-
-A virtual position is an open exposure created by unmatched buy and sell
-volumes. It is not an imbalance by itself. It can be closed with opposite
-trades as long as the market is open. Once the delivery period begins,
-any remaining open exposure becomes a settlement imbalance for the parent
-balancing group, market account, or scheduling entity and can no longer
-be resolved through trading.
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>Virtual contributions are synthetic or model-derived volumes used for
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>forecasting, strategy development, hedging, or virtual trading. They do
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>not represent physical assets, Microgrids, Market Locations, or metering
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>points, and they are independent of the physical flexibility range of the
+</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>Gridpool.
+</span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>
+</span><span id="__span-20-7"><a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a>Virtual trading occurs within the Gridpool and enables a participant to
+</span><span id="__span-20-8"><a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a>take market positions without relying on immediately available physical
+</span><span id="__span-20-9"><a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a>volume. A Gridpool may therefore trade purely virtually for a specific
+</span><span id="__span-20-10"><a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a>delivery period, even if it has no matching physical contribution for
+</span><span id="__span-20-11"><a id="__codelineno-20-11" name="__codelineno-20-11" href="#__codelineno-20-11"></a>that period.
+</span><span id="__span-20-12"><a id="__codelineno-20-12" name="__codelineno-20-12" href="#__codelineno-20-12"></a>
+</span><span id="__span-20-13"><a id="__codelineno-20-13" name="__codelineno-20-13" href="#__codelineno-20-13"></a>Virtual positions can be closed again before delivery by placing opposite
+</span><span id="__span-20-14"><a id="__codelineno-20-14" name="__codelineno-20-14" href="#__codelineno-20-14"></a>trades, allowing speculative or hedging behavior without causing physical
+</span><span id="__span-20-15"><a id="__codelineno-20-15" name="__codelineno-20-15" href="#__codelineno-20-15"></a>imbalances.
+</span><span id="__span-20-16"><a id="__codelineno-20-16" name="__codelineno-20-16" href="#__codelineno-20-16"></a>
+</span><span id="__span-20-17"><a id="__codelineno-20-17" name="__codelineno-20-17" href="#__codelineno-20-17"></a>A virtual position is an open exposure created by unmatched buy and sell
+</span><span id="__span-20-18"><a id="__codelineno-20-18" name="__codelineno-20-18" href="#__codelineno-20-18"></a>volumes. It is not an imbalance by itself. It can be closed with opposite
+</span><span id="__span-20-19"><a id="__codelineno-20-19" name="__codelineno-20-19" href="#__codelineno-20-19"></a>trades as long as the market is open. Once the delivery period begins,
+</span><span id="__span-20-20"><a id="__codelineno-20-20" name="__codelineno-20-20" href="#__codelineno-20-20"></a>any remaining open exposure becomes a settlement imbalance for the parent
+</span><span id="__span-20-21"><a id="__codelineno-20-21" name="__codelineno-20-21" href="#__codelineno-20-21"></a>balancing group, market account, or scheduling entity and can no longer
+</span><span id="__span-20-22"><a id="__codelineno-20-22" name="__codelineno-20-22" href="#__codelineno-20-22"></a>be resolved through trading.
+</span></code></pre></div>
 <p>!!! note &#34;Typical Lifecycle &amp; Sequence of Operations&#34;
     Applications interacting with the Electricity Trading Service typically
     follow this recurring lifecycle:</p>
-<div class="language-text highlight"><pre><span></span><code>1. Assess tradable position
-   Determine when the Gridpool needs to buy or sell based on forecasting,
-   portfolio logic, or internal telemetry.
-
-2. Analyse market signals
-   Fetch or stream public trades and order book updates to understand
-   prices, liquidity, and market depth, informing order strategy.
-
-3. Submit an order
-   Place a Gridpool order for the relevant delivery area and period,
-   specifying price, quantity, and optional execution constraints.
-
-4. Monitor order states
-   Use the Gridpool order stream to observe changes (pending, active,
-   partially filled, filled, cancelled, expired) and adjust or cancel
-   orders as conditions change.
-
-5. Process resulting trades
-   Stream or retrieve Gridpool trades to capture executed quantities and
-   update the Gridpool’s physical or virtual commitments.
-
-6. Update portfolio &amp;amp; balancing position
-   Incorporate executed trades into forecasts, schedules, and balancing
-   group positions.
-
-7. Replay historical data (optional)
-   Use time-filtered or streaming replays of public market data for
-   forecasting, ML training, and strategy backtesting.
-
-This sequence represents a suggested operational flow for automated
-trading, position management, and portfolio optimisation.
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>1. Assess tradable position
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>   Determine when the Gridpool needs to buy or sell based on forecasting,
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>   portfolio logic, or internal telemetry.
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>
+</span><span id="__span-21-5"><a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a>2. Analyse market signals
+</span><span id="__span-21-6"><a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a>   Fetch or stream public trades and order book updates to understand
+</span><span id="__span-21-7"><a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a>   prices, liquidity, and market depth, informing order strategy.
+</span><span id="__span-21-8"><a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a>
+</span><span id="__span-21-9"><a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a>3. Submit an order
+</span><span id="__span-21-10"><a id="__codelineno-21-10" name="__codelineno-21-10" href="#__codelineno-21-10"></a>   Place a Gridpool order for the relevant delivery area and period,
+</span><span id="__span-21-11"><a id="__codelineno-21-11" name="__codelineno-21-11" href="#__codelineno-21-11"></a>   specifying price, quantity, and optional execution constraints.
+</span><span id="__span-21-12"><a id="__codelineno-21-12" name="__codelineno-21-12" href="#__codelineno-21-12"></a>
+</span><span id="__span-21-13"><a id="__codelineno-21-13" name="__codelineno-21-13" href="#__codelineno-21-13"></a>4. Monitor order states
+</span><span id="__span-21-14"><a id="__codelineno-21-14" name="__codelineno-21-14" href="#__codelineno-21-14"></a>   Use the Gridpool order stream to observe changes (pending, active,
+</span><span id="__span-21-15"><a id="__codelineno-21-15" name="__codelineno-21-15" href="#__codelineno-21-15"></a>   partially filled, filled, cancelled, expired) and adjust or cancel
+</span><span id="__span-21-16"><a id="__codelineno-21-16" name="__codelineno-21-16" href="#__codelineno-21-16"></a>   orders as conditions change.
+</span><span id="__span-21-17"><a id="__codelineno-21-17" name="__codelineno-21-17" href="#__codelineno-21-17"></a>
+</span><span id="__span-21-18"><a id="__codelineno-21-18" name="__codelineno-21-18" href="#__codelineno-21-18"></a>5. Process resulting trades
+</span><span id="__span-21-19"><a id="__codelineno-21-19" name="__codelineno-21-19" href="#__codelineno-21-19"></a>   Stream or retrieve Gridpool trades to capture executed quantities and
+</span><span id="__span-21-20"><a id="__codelineno-21-20" name="__codelineno-21-20" href="#__codelineno-21-20"></a>   update the Gridpool’s physical or virtual commitments.
+</span><span id="__span-21-21"><a id="__codelineno-21-21" name="__codelineno-21-21" href="#__codelineno-21-21"></a>
+</span><span id="__span-21-22"><a id="__codelineno-21-22" name="__codelineno-21-22" href="#__codelineno-21-22"></a>6. Update portfolio &amp;amp; balancing position
+</span><span id="__span-21-23"><a id="__codelineno-21-23" name="__codelineno-21-23" href="#__codelineno-21-23"></a>   Incorporate executed trades into forecasts, schedules, and balancing
+</span><span id="__span-21-24"><a id="__codelineno-21-24" name="__codelineno-21-24" href="#__codelineno-21-24"></a>   group positions.
+</span><span id="__span-21-25"><a id="__codelineno-21-25" name="__codelineno-21-25" href="#__codelineno-21-25"></a>
+</span><span id="__span-21-26"><a id="__codelineno-21-26" name="__codelineno-21-26" href="#__codelineno-21-26"></a>7. Replay historical data (optional)
+</span><span id="__span-21-27"><a id="__codelineno-21-27" name="__codelineno-21-27" href="#__codelineno-21-27"></a>   Use time-filtered or streaming replays of public market data for
+</span><span id="__span-21-28"><a id="__codelineno-21-28" name="__codelineno-21-28" href="#__codelineno-21-28"></a>   forecasting, ML training, and strategy backtesting.
+</span><span id="__span-21-29"><a id="__codelineno-21-29" name="__codelineno-21-29" href="#__codelineno-21-29"></a>
+</span><span id="__span-21-30"><a id="__codelineno-21-30" name="__codelineno-21-30" href="#__codelineno-21-30"></a>This sequence represents a suggested operational flow for automated
+</span><span id="__span-21-31"><a id="__codelineno-21-31" name="__codelineno-21-31" href="#__codelineno-21-31"></a>trading, position management, and portfolio optimisation.
+</span></code></pre></div>
 <p>!!! note &#34;Stream Termination &amp; Reconnect&#34;
     The service may terminate long-lived streams for operational reasons.
     Clients should treat streams as best-effort and be prepared to reconnect.</p>
